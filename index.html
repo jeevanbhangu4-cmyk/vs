@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Valentine's Day Surprise</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Arial', sans-serif;
+            overflow-x: hidden;
+        }
+
+        /* Landing Page Styles */
+        .landing-page {
+            height: 100vh;
+            background: linear-gradient(rgba(0,0,0,0.3), rgba(0,0,0,0.3)), 
+                        url('https://images.unsplash.com/photo-1419242902214-272b3f66ee7a?ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D&auto=format&fit=crop&w=2013&q=80');
+            background-size: cover;
+            background-position: center;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+        }
+
+        .question {
+            color: #fff;
+            font-size: 3rem;
+            text-align: center;
+            margin-bottom: 3rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.8);
+            animation: glow 2s ease-in-out infinite alternate;
+        }
+
+        @keyframes glow {
+            from { text-shadow: 2px 2px 4px rgba(0,0,0,0.8), 0 0 20px #ff69b4; }
+            to { text-shadow: 2px 2px 4px rgba(0,0,0,0.8), 0 0 30px #ff1493, 0 0 40px #ff1493; }
+        }
+
+        .button-container {
+            position: relative;
+            width: 600px;
+            height: 400px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .btn {
+            padding: 15px 30px;
+            font-size: 1.5rem;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: background 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            width: 120px;
+            height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .yes-btn {
+            background: linear-gradient(45deg, #ff69b4, #ff1493);
+            color: white;
+            position: absolute;
+            left: 50px;
+            top: 50%;
+            transform: translateY(-50%);
+        }
+
+        .yes-btn:hover {
+            background: linear-gradient(45deg, #ff1493, #ff69b4);
+        }
+
+        .no-btn {
+            background: linear-gradient(45deg, #666, #888);
+            color: white;
+            position: absolute;
+            right: 50px;
+            top: 50%;
+            transform: translateY(-50%);
+            cursor: pointer;
+        }
+
+        .no-btn:hover {
+            background: linear-gradient(45deg, #888, #666);
+        }
+
+        /* Sike Page Styles */
+        .sike-page {
+            display: none;
+            height: 100vh;
+            background: linear-gradient(45deg, #ff4444, #cc0000, #990000, #660000);
+            background-size: 400% 400%;
+            animation: redGradient 2s ease infinite;
+            position: relative;
+            overflow: hidden;
+            justify-content: center;
+            align-items: center;
+        }
+
+        @keyframes redGradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .sike-text {
+            color: white;
+            font-size: 4rem;
+            text-align: center;
+            text-shadow: 3px 3px 6px rgba(0,0,0,0.8);
+            z-index: 100;
+            animation: shake 0.5s ease-in-out infinite;
+            padding: 0 20px;
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-10px) rotate(-2deg); }
+            75% { transform: translateX(10px) rotate(2deg); }
+        }
+
+        /* Yes Page Styles */
+        .yes-page {
+            display: none;
+            height: 100vh;
+            background: linear-gradient(45deg, #ff69b4, #ff1493, #8a2be2, #4169e1);
+            background-size: 400% 400%;
+            animation: gradient 3s ease infinite;
+            position: relative;
+            overflow: hidden;
+        }
+
+        @keyframes gradient {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .celebration-text {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            color: white;
+            font-size: 4rem;
+            text-align: center;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.8);
+            z-index: 100;
+            animation: bounce 2s ease-in-out infinite;
+        }
+
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translate(-50%, -50%) translateY(0); }
+            40% { transform: translate(-50%, -50%) translateY(-20px); }
+            60% { transform: translate(-50%, -50%) translateY(-10px); }
+        }
+
+        /* Audio controls */
+        .audio-controls {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 200;
+            background: rgba(255, 255, 255, 0.9);
+            padding: 15px;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.3);
+            text-align: center;
+        }
+
+        .play-btn {
+            background: linear-gradient(45deg, #ff69b4, #ff1493);
+            color: white;
+            border: none;
+            padding: 12px 18px;
+            border-radius: 15px;
+            cursor: pointer;
+            font-size: 14px;
+            margin-bottom: 8px;
+            display: block;
+            width: 100%;
+        }
+
+        .audio-info {
+            font-size: 11px;
+            color: #666;
+            margin-top: 5px;
+        }
+
+        /* Cat animations */
+        .cat {
+            position: absolute;
+            font-size: 60px;
+            animation: dance 1.5s ease-in-out infinite;
+            user-select: none;
+        }
+
+        @keyframes dance {
+            0%, 100% { transform: rotate(-15deg) scale(1); }
+            25% { transform: rotate(15deg) scale(1.2); }
+            50% { transform: rotate(-10deg) scale(1.1); }
+            75% { transform: rotate(10deg) scale(1.2); }
+        }
+
+        /* Rose animations */
+        .rose {
+            position: absolute;
+            font-size: 40px;
+            animation: float 2s ease-in-out infinite;
+            user-select: none;
+        }
+
+        @keyframes float {
+            0%, 100% { 
+                transform: translateY(0px) rotate(0deg) scale(1); 
+            }
+            50% { 
+                transform: translateY(-30px) rotate(180deg) scale(1.1); 
+            }
+        }
+
+        /* Fireworks */
+        .firework {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: #fff;
+            border-radius: 50%;
+            animation: firework 2s ease-out infinite;
+        }
+
+        @keyframes firework {
+            0% {
+                transform: translateY(0) scale(1);
+                opacity: 1;
+                box-shadow: 0 0 0 0 #ff69b4, 0 0 0 0 #ff1493, 0 0 0 0 #ffd700;
+            }
+            50% {
+                transform: translateY(-100px) scale(2);
+                opacity: 1;
+                box-shadow: 0 0 20px 10px #ff69b4, 0 0 40px 20px #ff1493, 0 0 60px 30px #ffd700;
+            }
+            100% {
+                transform: translateY(-200px) scale(0.5);
+                opacity: 0;
+                box-shadow: 0 0 80px 40px transparent;
+            }
+        }
+
+        /* Heart particles */
+        .heart {
+            position: absolute;
+            color: #ff69b4;
+            font-size: 20px;
+            animation: hearts 4s linear infinite;
+        }
+
+        @keyframes hearts {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Butterflies */
+        .butterfly {
+            position: absolute;
+            font-size: 30px;
+            animation: butterfly-fly 3s ease-in-out infinite;
+            user-select: none;
+        }
+
+        @keyframes butterfly-fly {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            25% { transform: translate(50px, -30px) rotate(10deg); }
+            50% { transform: translate(-30px, -60px) rotate(-5deg); }
+            75% { transform: translate(-50px, -30px) rotate(8deg); }
+        }
+
+        /* Stars */
+        .star {
+            position: absolute;
+            font-size: 25px;
+            animation: twinkle 2s ease-in-out infinite;
+            user-select: none;
+        }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 1; transform: scale(1); }
+            50% { opacity: 0.3; transform: scale(1.2); }
+        }
+    </style>
+</head>
+<body>
+    <!-- Landing Page -->
+    <div class="landing-page" id="landingPage">
+        <h1 class="question">Dear Bugs, will you be my Valentine? 💕</h1>
+        <div class="button-container" id="buttonContainer">
+            <button class="btn yes-btn" onclick="showYesPage()">Yes! 💖</button>
+            <button class="btn no-btn" onclick="showSikePage()">No 😢</button>
+        </div>
+    </div>
+
+    <!-- Sike Page -->
+    <div class="sike-page" id="sikePage">
+        <!-- Multiple Laughter Audio Sources -->
+        <audio id="laughterAudio1" preload="metadata" volume="0.8">
+            <source src="https://www.soundboard.com/handler/DownLoadTrack.ashx?cliptitle=Evil+Laugh&filename=mz/Mzg1ODMxNTIzMzg1ODM3_JzthsfvUY24.MP3" type="audio/mpeg">
+        </audio>
+        
+        <audio id="laughterAudio2" preload="metadata" volume="0.8">
+            <source src="https://soundbible.com/grab.php?id=333&type=mp3" type="audio/mpeg">
+        </audio>
+        
+        <h1 class="sike-text">
+            Sike!<br>
+            <span style="font-size: 3rem;">😈</span><br>
+            YOU CAN'T SAY NO DUMMY
+        </h1>
+    </div>
+
+    <!-- Yes Page -->
+    <div class="yes-page" id="yesPage">
+        <!-- YOUR SONG FROM GITHUB! -->
+        <audio id="backgroundMusic" loop volume="0.7" preload="metadata">
+            <source src="https://jeevanbhangu4-cmyk.github.io/valentine-surprise/You%20Are%20The%20Right%20One%20__%20Sports%20Lyrics.mp3" type="audio/mpeg">
+        </audio>
+        
+        <!-- Audio Controls -->
+        <div class="audio-controls" id="audioControls" style="display: none;">
+            <button class="play-btn" id="playBtn" onclick="toggleMusic()">🎵 Play "You Are The Right One"</button>
+            <div class="audio-info">♪ Sports - You Are The Right One ♪</div>
+        </div>
+        
+        <h1 class="celebration-text">You made me the happiest! 💕✨</h1>
+        <!-- Animated elements will be dynamically added here -->
+    </div>
+
+    <script>
+        let musicPlaying = false;
+        let audioContext;
+        let isAudioContextCreated = false;
+
+        // Create synthetic laughter sound using Web Audio API
+        function createSyntheticLaughter() {
+            if (!isAudioContextCreated) {
+                try {
+                    audioContext = new (window.AudioContext || window.webkitAudioContext)();
+                    isAudioContextCreated = true;
+                } catch (e) {
+                    console.log('Web Audio API not supported');
+                    return;
+                }
+            }
+
+            if (audioContext && audioContext.state === 'suspended') {
+                audioContext.resume();
+            }
+
+            // Create a synthetic "evil laugh" using oscillators
+            const duration = 3; // 3 seconds
+            const now = audioContext.currentTime;
+
+            // Create multiple oscillators for a more complex sound
+            for (let i = 0; i < 5; i++) {
+                const oscillator = audioContext.createOscillator();
+                const gainNode = audioContext.createGain();
+                
+                oscillator.connect(gainNode);
+                gainNode.connect(audioContext.destination);
+                
+                // Vary frequency to create laughter-like pattern
+                const baseFreq = 200 + (i * 50);
+                oscillator.frequency.setValueAtTime(baseFreq, now);
+                
+                // Create laugh pattern with frequency modulation
+                for (let j = 0; j < 6; j++) {
+                    const time = now + (j * 0.5);
+                    oscillator.frequency.linearRampToValueAtTime(baseFreq * 1.5, time + 0.1);
+                    oscillator.frequency.linearRampToValueAtTime(baseFreq, time + 0.4);
+                }
+                
+                // Volume envelope
+                gainNode.gain.setValueAtTime(0.1, now);
+                gainNode.gain.linearRampToValueAtTime(0.3, now + 0.1);
+                gainNode.gain.exponentialRampToValueAtTime(0.001, now + duration);
+                
+                oscillator.type = 'sawtooth';
+                oscillator.start(now + (i * 0.1));
+                oscillator.stop(now + duration);
+            }
+        }
+
+        // Play laughter with multiple fallbacks
+        function playLaughter() {
+            let audioPlayed = false;
+            
+            // Try first audio source
+            const laughterAudio1 = document.getElementById('laughterAudio1');
+            laughterAudio1.play().then(() => {
+                audioPlayed = true;
+                console.log('Playing laughter audio 1');
+            }).catch((error) => {
+                console.log('Laughter audio 1 failed:', error);
+                
+                // Try second audio source
+                const laughterAudio2 = document.getElementById('laughterAudio2');
+                laughterAudio2.play().then(() => {
+                    audioPlayed = true;
+                    console.log('Playing laughter audio 2');
+                }).catch((error2) => {
+                    console.log('Laughter audio 2 failed:', error2);
+                    
+                    // Fallback to synthetic audio
+                    if (!audioPlayed) {
+                        console.log('Using synthetic laughter');
+                        createSyntheticLaughter();
+                    }
+                });
+            });
+        }
+
+        // Show Sike Page when "No" is clicked
+        function showSikePage() {
+            document.getElementById('landingPage').style.display = 'none';
+            const sikePage = document.getElementById('sikePage');
+            sikePage.style.display = 'flex';
+            
+            // Play laughter audio with fallbacks
+            playLaughter();
+            
+            // Return to landing page after 5 seconds
+            setTimeout(() => {
+                sikePage.style.display = 'none';
+                document.getElementById('landingPage').style.display = 'flex';
+                
+                // Stop all audio
+                document.getElementById('laughterAudio1').pause();
+                document.getElementById('laughterAudio1').currentTime = 0;
+                document.getElementById('laughterAudio2').pause();
+                document.getElementById('laughterAudio2').currentTime = 0;
+                
+                if (audioContext) {
+                    audioContext.suspend();
+                }
+            }, 5000);
+        }
+
+        function toggleMusic() {
+            const music = document.getElementById('backgroundMusic');
+            const playBtn = document.getElementById('playBtn');
+            
+            if (!musicPlaying) {
+                music.play().then(() => {
+                    musicPlaying = true;
+                    playBtn.innerHTML = '🔇 Pause Music';
+                    playBtn.style.background = 'linear-gradient(45deg, #666, #888)';
+                }).catch((error) => {
+                    console.log('Audio failed to play:', error);
+                    playBtn.innerHTML = '❌ Audio Error';
+                });
+            } else {
+                music.pause();
+                musicPlaying = false;
+                playBtn.innerHTML = '🎵 Play "You Are The Right One"';
+                playBtn.style.background = 'linear-gradient(45deg, #ff69b4, #ff1493)';
+            }
+        }
+
+        function playBackgroundMusic() {
+            const music = document.getElementById('backgroundMusic');
+            const audioControls = document.getElementById('audioControls');
+            
+            // Show audio controls
+            audioControls.style.display = 'block';
+            
+            // Try to auto-play (might be blocked by browser)
+            music.play().then(() => {
+                musicPlaying = true;
+                document.getElementById('playBtn').innerHTML = '🔇 Pause "You Are The Right One"';
+                document.getElementById('playBtn').style.background = 'linear-gradient(45deg, #666, #888)';
+            }).catch((error) => {
+                console.log('Autoplay blocked:', error);
+                // Show the manual play button
+                document.getElementById('playBtn').innerHTML = '🎵 Click to Play "You Are The Right One" 🎵';
+            });
+
+            // Audio event listeners
+            music.addEventListener('loadstart', function() {
+                console.log('Loading song from GitHub...');
+            });
+
+            music.addEventListener('canplaythrough', function() {
+                console.log('Song fully loaded and ready!');
+            });
+
+            music.addEventListener('error', function(e) {
+                console.log('Audio error:', e);
+                document.getElementById('playBtn').innerHTML = '❌ Song not found - Check GitHub link';
+            });
+        }
+
+        function showYesPage() {
+            document.getElementById('landingPage').style.display = 'none';
+            const yesPage = document.getElementById('yesPage');
+            yesPage.style.display = 'block';
+            
+            // Start background music after a short delay
+            setTimeout(playBackgroundMusic, 1000);
+            
+            // Create dancing cats (56 cats - doubled from 28)
+            for (let i = 0; i < 56; i++) {
+                setTimeout(() => createDancingCat(i), i * 50);
+            }
+            
+            // Create roses (40 roses - doubled from 20)
+            for (let i = 0; i < 40; i++) {
+                setTimeout(() => createRose(i), i * 75);
+            }
+            
+            // Create butterflies (16 butterflies - doubled from 8)
+            for (let i = 0; i < 16; i++) {
+                setTimeout(() => createButterfly(i), i * 125);
+            }
+            
+            // Create stars (24 stars - doubled from 12)
+            for (let i = 0; i < 24; i++) {
+                setTimeout(() => createStar(i), i * 100);
+            }
+            
+            // Create fireworks (doubled frequency - every 200ms instead of 400ms)
+            setInterval(createFirework, 200);
+            
+            // Create heart particles (doubled frequency - every 300ms instead of 600ms)
+            setInterval(createHeart, 300);
+        }
+
+        function createDancingCat(index) {
+            const cat = document.createElement('div');
+            cat.className = 'cat';
+            cat.innerHTML = '🐱'; 
+            
+            cat.style.left = (Math.random() * (window.innerWidth - 100)) + 'px';
+            cat.style.top = (Math.random() * (window.innerHeight - 100)) + 'px';
+            cat.style.animationDelay = (index * 0.025) + 's';
+            cat.style.animationDuration = (1.2 + Math.random() * 0.8) + 's';
+            
+            document.getElementById('yesPage').appendChild(cat);
+        }
+
+        function createRose(index) {
+            const rose = document.createElement('div');
+            rose.className = 'rose';
+            rose.innerHTML = '🌹';
+            
+            rose.style.left = (Math.random() * (window.innerWidth - 80)) + 'px';
+            rose.style.top = (Math.random() * (window.innerHeight - 80)) + 'px';
+            rose.style.animationDelay = (index * 0.05) + 's';
+            rose.style.animationDuration = (1.8 + Math.random() * 0.8) + 's';
+            
+            document.getElementById('yesPage').appendChild(rose);
+        }
+
+        function createButterfly(index) {
+            const butterfly = document.createElement('div');
+            butterfly.className = 'butterfly';
+            butterfly.innerHTML = '🦋';
+            
+            butterfly.style.left = (Math.random() * (window.innerWidth - 60)) + 'px';
+            butterfly.style.top = (Math.random() * (window.innerHeight - 60)) + 'px';
+            butterfly.style.animationDelay = (index * 0.15) + 's';
+            butterfly.style.animationDuration = (2.5 + Math.random()) + 's';
+            
+            document.getElementById('yesPage').appendChild(butterfly);
+        }
+
+        function createStar(index) {
+            const star = document.createElement('div');
+            star.className = 'star';
+            star.innerHTML = '⭐';
+            
+            star.style.left = (Math.random() * (window.innerWidth - 50)) + 'px';
+            star.style.top = (Math.random() * (window.innerHeight - 50)) + 'px';
+            star.style.animationDelay = (index * 0.075) + 's';
+            star.style.animationDuration = (1.5 + Math.random() * 0.5) + 's';
+            
+            document.getElementById('yesPage').appendChild(star);
+        }
+
+        function createFirework() {
+            const firework = document.createElement('div');
+            firework.className = 'firework';
+            firework.style.left = Math.random() * window.innerWidth + 'px';
+            firework.style.top = window.innerHeight + 'px';
+            firework.style.animationDuration = (2 + Math.random()) + 's';
+            
+            const colors = ['#ff69b4', '#ff1493', '#ffd700', '#ff6347', '#9370db', '#00fa9a'];
+            firework.style.background = colors[Math.floor(Math.random() * colors.length)];
+            
+            document.getElementById('yesPage').appendChild(firework);
+            
+            setTimeout(() => {
+                if (firework.parentNode) {
+                    firework.parentNode.removeChild(firework);
+                }
+            }, 3000);
+        }
+
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.className = 'heart';
+            heart.innerHTML = '💖';
+            heart.style.left = Math.random() * window.innerWidth + 'px';
+            heart.style.animationDuration = (4 + Math.random() * 2) + 's';
+            document.getElementById('yesPage').appendChild(heart);
+            
+            setTimeout(() => {
+                if (heart.parentNode) {
+                    heart.parentNode.removeChild(heart);
+                }
+            }, 6000);
+        }
+    </script>
+</body>
+</html>
+```__
